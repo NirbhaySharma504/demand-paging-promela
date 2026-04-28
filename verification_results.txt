@@ -1,0 +1,20 @@
+
+============================================
+  SPIN Verification - Demand Paging (FIFO)
+============================================
+
+  Property           Type             States      Depth   Result
+  ------------------ --------   ------------ ----------   ------------
+  no_alias           Safety        1,237,368    450,362   errors: 0  ok
+  pt_frame_sync      Safety        1,237,368    450,362   errors: 0  ok
+  single_load        Safety        1,237,368    450,362   errors: 0  ok
+  fifo_inv           Safety        1,237,368    450,362   errors: 0  ok
+  fault_progress     Liveness      2,954,355    450,362   errors: 0  ok
+
+  ALL 5 PROPERTIES VERIFIED SUCCESSFULLY
+  Total states explored: up to 2,954,355
+  Spin Version 6.5.2 -- 6 December 2019
+
+============================================
+  Done. Results saved to: verification_results.txt
+============================================

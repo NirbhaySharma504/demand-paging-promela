@@ -1,5 +1,5 @@
 pan: ltl formula fifo_inv
-Depth=  463594 States=    1e+06 Transitions= 1.84e+06 Memory=  2210.097	t=     2.51 R=   4e+05
+Depth=  450362 States=    1e+06 Transitions= 1.85e+06 Memory=  2210.195	t=     3.67 R=   3e+05
 
 (Spin Version 6.5.2 -- 6 December 2019)
 	+ Partial Order Reduction
@@ -10,34 +10,33 @@ Full statespace search for:
 	acceptance   cycles 	+ (fairness disabled)
 	invalid end states	- (disabled by never claim)
 
-State-vector 128 byte, depth reached 463594, errors: 0
-  1334983 states, stored
-  1241997 states, matched
-  2576980 transitions (= stored+matched)
-   268708 atomic steps
-hash conflicts:      2113 (resolved)
+State-vector 128 byte, depth reached 450362, errors: 0
+  1237368 states, stored
+  1142605 states, matched
+  2379973 transitions (= stored+matched)
+   268651 atomic steps
+hash conflicts:      1929 (resolved)
 
 Stats on memory usage (in Megabytes):
-  198.610	equivalent memory usage for states (stored*(State-vector + overhead))
-  144.665	actual memory usage for states (compression: 72.84%)
+  184.087	equivalent memory usage for states (stored*(State-vector + overhead))
+  134.214	actual memory usage for states (compression: 72.91%)
          	state-vector as stored = 86 byte + 28 byte overhead
  2048.000	memory used for hash table (-w28)
    53.406	memory used for DFS stack (-m1000000)
- 2245.937	total actual memory usage
+ 2235.488	total actual memory usage
 
 
 unreached in proctype Process
 	demand_paging.pml:80, state 18, "-end-"
 	(1 of 18 states)
 unreached in proctype PFHandler
-	demand_paging.pml:96, state 3, "done_ch[me]!1"
-	demand_paging.pml:160, state 61, "-end-"
-	(2 of 61 states)
+	demand_paging.pml:152, state 56, "-end-"
+	(1 of 56 states)
 unreached in init
 	(0 of 15 states)
 unreached in claim fifo_inv
 	_spin_nvr.tmp:51, state 10, "-end-"
 	(1 of 10 states)
 
-pan: elapsed time 3.71 seconds
-pan: rate 359833.69 states/second
+pan: elapsed time 4.81 seconds
+pan: rate 257249.06 states/second

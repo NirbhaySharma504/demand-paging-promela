@@ -89,73 +89,65 @@ proctype PFHandler() {
 
     do
     :: fault_q ? me, vp ->
-        if
-        :: pt[me].valid[vp] ->
-            /* Page already loaded (e.g., a concurrent fault loaded it).
-               Nothing to do; just wake the requester. */
-            done_ch[me] ! 1
+        atomic {
+            assert(!loading[me * NPAGES + vp]);
+            loading[me * NPAGES + vp] = true
+        };
 
-        :: else ->
-            atomic {
-                assert(!loading[me * NPAGES + vp]);
-                loading[me * NPAGES + vp] = true
-            };
+        /* Search for a free frame */
+        found_free = false;
+        i = 0;
+        do
+        :: (i < NFRAMES) && !found_free ->
+            if
+            :: frames[i].free ->
+                target_frame = i;
+                found_free = true
+            :: else -> skip
+            fi;
+            i++
+        :: else -> break
+        od;
 
-            /* Search for a free frame */
-            found_free = false;
-            i = 0;
-            do
-            :: (i < NFRAMES) && !found_free ->
-                if
-                :: frames[i].free ->
-                    target_frame = i;
-                    found_free = true
-                :: else -> skip
-                fi;
-                i++
-            :: else -> break
-            od;
+        /* Evict (if needed) and install in a single atomic block so
+           the FIFO/free-count invariant is never momentarily broken. */
+        atomic {
+            if
+            :: !found_free ->
+                target_frame = fifo[0];
+                victim_proc  = frames[target_frame].owner;
+                victim_vp    = frames[target_frame].owner_vpage;
 
-            /* Evict (if needed) and install in a single atomic block so
-               the FIFO/free-count invariant is never momentarily broken. */
-            atomic {
-                if
-                :: !found_free ->
-                    target_frame = fifo[0];
-                    victim_proc  = frames[target_frame].owner;
-                    victim_vp    = frames[target_frame].owner_vpage;
+                eviction_event        = true;
+                eviction_actual_frame = target_frame;
+                pt[victim_proc].valid[victim_vp] = false;
 
-                    eviction_event        = true;
-                    eviction_actual_frame = target_frame;
-                    pt[victim_proc].valid[victim_vp] = false;
+                /* Pop head of FIFO queue */
+                k = 0;
+                do
+                :: (k < fifo_count - 1) ->
+                    fifo[k] = fifo[k + 1];
+                    k++
+                :: else -> break
+                od;
+                fifo_count--
 
-                    /* Pop head of FIFO queue */
-                    k = 0;
-                    do
-                    :: (k < fifo_count - 1) ->
-                        fifo[k] = fifo[k + 1];
-                        k++
-                    :: else -> break
-                    od;
-                    fifo_count--
+            :: else -> skip
+            fi;
 
-                :: else -> skip
-                fi;
+            /* Install the new page in target_frame */
+            frames[target_frame].free        = false;
+            frames[target_frame].owner       = me;
+            frames[target_frame].owner_vpage = vp;
+            pt[me].frame[vp] = target_frame;
+            pt[me].valid[vp] = true;
+            fifo[fifo_count] = target_frame;
+            fifo_count++;
+            loading[me * NPAGES + vp] = false;
+            eviction_event = false
+        };
 
-                /* Install the new page in target_frame */
-                frames[target_frame].free        = false;
-                frames[target_frame].owner       = me;
-                frames[target_frame].owner_vpage = vp;
-                pt[me].frame[vp] = target_frame;
-                pt[me].valid[vp] = true;
-                fifo[fifo_count] = target_frame;
-                fifo_count++;
-                loading[me * NPAGES + vp] = false;
-                eviction_event = false
-            };
-
-            done_ch[me] ! 1
-        fi
+        done_ch[me] ! 1
     od
 }
 

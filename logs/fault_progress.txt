@@ -1,17 +1,15 @@
 pan: ltl formula fault_progress
-Depth=    2490 States=    1e+06 Transitions= 1.92e+06 Memory=  2116.933	t=     0.64 R=   2e+06
-Depth=   14503 States=    2e+06 Transitions= 3.87e+06 Memory=  2133.340	t=     1.42 R=   1e+06
-Depth=   43351 States=    3e+06 Transitions= 5.82e+06 Memory=  2151.504	t=     2.31 R=   1e+06
-Depth=   84167 States=    4e+06 Transitions= 7.76e+06 Memory=  2171.035	t=     3.22 R=   1e+06
-Depth=  143512 States=    5e+06 Transitions= 9.72e+06 Memory=  2193.007	t=     4.19 R=   1e+06
-Depth=  223589 States=    6e+06 Transitions= 1.17e+07 Memory=  2218.300	t=     5.22 R=   1e+06
-Depth=  301575 States=    7e+06 Transitions= 1.37e+07 Memory=  2246.328	t=     6.85 R=   1e+06
-Depth=  374480 States=    8e+06 Transitions= 1.57e+07 Memory=  2275.722	t=     8.25 R=   1e+06
-Depth=  427430 States=    9e+06 Transitions= 1.79e+07 Memory=  2304.824	t=     9.63 R=   9e+05
-Depth=  459182 States=    1e+07 Transitions= 2.01e+07 Memory=  2334.902	t=     11.1 R=   9e+05
-Depth=  463614 States=  1.1e+07 Transitions= 2.24e+07 Memory=  2365.371	t=     12.8 R=   9e+05
-Depth=  463614 States=  1.2e+07 Transitions= 2.48e+07 Memory=  2398.672	t=     14.6 R=   8e+05
-Depth=  463614 States=  1.3e+07 Transitions= 2.76e+07 Memory=  2443.789	t=     17.9 R=   7e+05
+Depth=    3155 States=    1e+06 Transitions= 1.91e+06 Memory=  2117.129	t=     0.68 R=   1e+06
+Depth=   16541 States=    2e+06 Transitions= 3.84e+06 Memory=  2134.023	t=     1.53 R=   1e+06
+Depth=   47020 States=    3e+06 Transitions= 5.76e+06 Memory=  2152.480	t=     2.41 R=   1e+06
+Depth=   99211 States=    4e+06 Transitions= 7.69e+06 Memory=  2173.769	t=     3.51 R=   1e+06
+Depth=  175826 States=    5e+06 Transitions= 9.62e+06 Memory=  2198.086	t=     4.76 R=   1e+06
+Depth=  263955 States=    6e+06 Transitions= 1.16e+07 Memory=  2225.918	t=     6.16 R=   1e+06
+Depth=  343022 States=    7e+06 Transitions= 1.36e+07 Memory=  2255.898	t=     7.63 R=   9e+05
+Depth=  408178 States=    8e+06 Transitions= 1.56e+07 Memory=  2286.074	t=     9.19 R=   9e+05
+Depth=  445098 States=    9e+06 Transitions= 1.78e+07 Memory=  2316.640	t=     10.8 R=   8e+05
+Depth=  450362 States=    1e+07 Transitions= 2.01e+07 Memory=  2348.379	t=     12.7 R=   8e+05
+Depth=  450362 States=  1.1e+07 Transitions= 2.25e+07 Memory=  2383.730	t=     15.2 R=   7e+05
 
 (Spin Version 6.5.2 -- 6 December 2019)
 	+ Partial Order Reduction
@@ -22,34 +20,33 @@ Full statespace search for:
 	acceptance   cycles 	+ (fairness enabled)
 	invalid end states	- (disabled by never claim)
 
-State-vector 128 byte, depth reached 463614, errors: 0
-  3207131 states, stored (1.30788e+07 visited)
- 14683478 states, matched
- 27762241 transitions (= visited+matched)
-  4319224 atomic steps
-hash conflicts:     66899 (resolved)
+State-vector 128 byte, depth reached 450362, errors: 0
+  2954355 states, stored (1.1765e+07 visited)
+ 12826998 states, matched
+ 24592016 transitions (= visited+matched)
+  4354150 atomic steps
+hash conflicts:     52666 (resolved)
 
 Stats on memory usage (in Megabytes):
-  477.135	equivalent memory usage for states (stored*(State-vector + overhead))
-  344.744	actual memory usage for states (compression: 72.25%)
+  439.529	equivalent memory usage for states (stored*(State-vector + overhead))
+  317.785	actual memory usage for states (compression: 72.30%)
          	state-vector as stored = 85 byte + 28 byte overhead
  2048.000	memory used for hash table (-w28)
    53.406	memory used for DFS stack (-m1000000)
- 2445.937	total actual memory usage
+ 2418.984	total actual memory usage
 
 
 unreached in proctype Process
 	demand_paging.pml:80, state 18, "-end-"
 	(1 of 18 states)
 unreached in proctype PFHandler
-	demand_paging.pml:96, state 3, "done_ch[me]!1"
-	demand_paging.pml:160, state 61, "-end-"
-	(2 of 61 states)
+	demand_paging.pml:152, state 56, "-end-"
+	(1 of 56 states)
 unreached in init
 	(0 of 15 states)
 unreached in claim fault_progress
 	_spin_nvr.tmp:42, state 20, "-end-"
 	(1 of 20 states)
 
-pan: elapsed time 17.9 seconds
-pan: rate 729028.04 states/second
+pan: elapsed time 18.1 seconds
+pan: rate 649283.55 states/second
