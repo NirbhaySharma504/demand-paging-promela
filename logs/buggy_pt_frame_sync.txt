@@ -1,0 +1,31 @@
+pan: ltl formula pt_frame_sync
+pan:1: assertion violated  !( !(( !(booted)||(((((( !(pt[0].valid[0])||(( !(frames[pt[0].frame[0]].free)&&(frames[pt[0].frame[0]].owner==0))&&(frames[pt[0].frame[0]].owner_vpage==0)))&&( !(pt[0].valid[1])||(( !(frames[pt[0].frame[1]].free)&&(frames[pt[0].frame[1]].owner==0))&&(frames[pt[0].frame[1]].owner_vpage==1))))&&( !(pt[0].valid[2])||(( !(frames[pt[0].frame[2]].free)&&(frames[pt[0].frame[2]].owner==0))&&(frames[pt[0].frame[2]].owner_vpage==2))))&&( !(pt[1].valid[0])||(( !(frames[pt[1].frame[0]].free)&&(frames[pt[1].frame[0]].owner==1))&&(frames[pt[1].frame[0]].owner_vpage==0))))&&( !(pt[1].valid[1])||(( !(frames[pt[1].frame[1]].free)&&(frames[pt[1].frame[1]].owner==1))&&(frames[pt[1].frame[1]].owner_vpage==1))))&&( !(pt[1].valid[2])||(( !(frames[pt[1].frame[2]].free)&&(frames[pt[1].frame[2]].owner==1))&&(frames[pt[1].frame[2]].owner_vpage==2))))))) (at depth 142)
+pan: wrote demand_paging_buggy.pml.trail
+
+(Spin Version 6.5.2 -- 6 December 2019)
+Warning: Search not completed
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (pt_frame_sync)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 128 byte, depth reached 142, errors: 1
+       66 states, stored
+        8 states, matched
+       74 transitions (= stored+matched)
+       12 atomic steps
+hash conflicts:         0 (resolved)
+
+Stats on memory usage (in Megabytes):
+    0.010	equivalent memory usage for states (stored*(State-vector + overhead))
+    0.272	actual memory usage for states
+  128.000	memory used for hash table (-w24)
+    5.341	memory used for DFS stack (-m100000)
+  133.536	total actual memory usage
+
+
+
+pan: elapsed time 0.01 seconds

@@ -1,0 +1,43 @@
+pan: ltl formula no_alias
+Depth=  463594 States=    1e+06 Transitions= 1.84e+06 Memory=  2210.097	t=     3.04 R=   3e+05
+
+(Spin Version 6.5.2 -- 6 December 2019)
+	+ Partial Order Reduction
+
+Full statespace search for:
+	never claim         	+ (no_alias)
+	assertion violations	+ (if within scope of claim)
+	acceptance   cycles 	+ (fairness disabled)
+	invalid end states	- (disabled by never claim)
+
+State-vector 128 byte, depth reached 463594, errors: 0
+  1334983 states, stored
+  1241997 states, matched
+  2576980 transitions (= stored+matched)
+   268708 atomic steps
+hash conflicts:      2153 (resolved)
+
+Stats on memory usage (in Megabytes):
+  198.610	equivalent memory usage for states (stored*(State-vector + overhead))
+  144.665	actual memory usage for states (compression: 72.84%)
+         	state-vector as stored = 86 byte + 28 byte overhead
+ 2048.000	memory used for hash table (-w28)
+   53.406	memory used for DFS stack (-m1000000)
+ 2245.937	total actual memory usage
+
+
+unreached in proctype Process
+	demand_paging.pml:80, state 18, "-end-"
+	(1 of 18 states)
+unreached in proctype PFHandler
+	demand_paging.pml:96, state 3, "done_ch[me]!1"
+	demand_paging.pml:160, state 61, "-end-"
+	(2 of 61 states)
+unreached in init
+	(0 of 15 states)
+unreached in claim no_alias
+	_spin_nvr.tmp:8, state 10, "-end-"
+	(1 of 10 states)
+
+pan: elapsed time 4.14 seconds
+pan: rate 322459.66 states/second

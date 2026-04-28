@@ -1,0 +1,16 @@
+# SPIN-generated verifier sources and binary
+pan
+pan.c
+pan.h
+pan.b
+pan.m
+pan.p
+pan.t
+pan_buggy
+
+# SPIN scratch / counterexample replay files
+_spin_nvr.tmp
+*.trail
+
+# OS junk
+.DS_Store
