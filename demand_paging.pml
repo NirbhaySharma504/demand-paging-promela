@@ -6,41 +6,49 @@
  * The 3>2 ratio forces eviction; 2 processes expose concurrent-fault races.
  */
 
-#define NPROC   2
-#define NFRAMES 2
-#define NPAGES  3
-#define NPTE    (NPROC * NPAGES)   /* total page-table entries */
+/* The system defines 2 processes, 2 frames, 3 pages, and thus 6 page table entries */
+#define NPROC   2 // 2 processes running concurrently
+#define NFRAMES 2 // 2 physical memory frames available
+#define NPAGES  3 // each process has 3 virtual pages
+#define NPTE    (NPROC * NPAGES)   /* total page-table entries = 6 (2*3)*/
 
 /* ---------- shared state ---------- */
 
+// For each process
 typedef PageTable {
-    bool valid[NPAGES];
-    byte frame[NPAGES];
+    bool valid[NPAGES]; // is the page in memory?
+    byte frame[NPAGES]; // which frame it maps to
 };
 
+// Each frame has
 typedef Frame {
-    bool free;
-    byte owner;
-    byte owner_vpage;
+    bool free; // free or occupied
+    byte owner; // which process owns it
+    byte owner_vpage; // which page is inside it
 };
 
+// Global memory
 PageTable pt[NPROC];
 Frame     frames[NFRAMES];
 
-/* FIFO replacement queue: fifo[0..fifo_count-1] are frame indices
-   in the order they were filled. fifo[0] is the next eviction victim. */
+/* FIFO replacement queue: fifo[0..fifo_count-1] are frame indices in the order they were filled. fifo[0] is the next eviction victim. */
 byte fifo[NFRAMES];
 byte fifo_count = 0;
 
 /* Per-(proc,page) in-flight load flag — flat-indexed me*NPAGES + vp */
+
+// Tracks the pages being loaded. Index = process * NPAGES + page.
+// This prevents double loading
 bool loading[NPTE];
 
 /* Per-process "I issued a fault and am awaiting service" flag (for liveness) */
+// True if the process is waiting for page fault resolution
 bool fault_pending[NPROC];
 
 /* Eviction trace, used by FIFO invariant property */
-bool eviction_event = false;
-byte eviction_actual_frame;
+// flags used for verifying FIFO correctness
+bool eviction_event = false; // set to true when evicting
+byte eviction_actual_frame; // which frame was evicted
 
 /* Set to true once init has finished initializing shared state.
    LTL invariants are gated on this so they don't check the
@@ -50,15 +58,16 @@ bool booted = false;
 
 /* ---------- channels ---------- */
 
-chan fault_q     = [4] of { byte, byte };  /* (me, vpage) */
-chan done_ch[NPROC] = [1] of { bit };
+chan fault_q     = [4] of { byte, byte };  // Queue holds up to 4 fault requests (process, page)
+chan done_ch[NPROC] = [1] of { bit }; // One-slot channel per process for completion signal
 
 /* ---------- processes ---------- */
-
+// Each process behaviout
 proctype Process(byte me) {
     byte vp;
     do
     ::  /* pick any virtual page */
+        // Non deterministic. SPIN explores all
         if
         :: vp = 0
         :: vp = 1
@@ -71,37 +80,38 @@ proctype Process(byte me) {
             skip
         :: else ->
             /* Miss → page fault */
-            fault_pending[me] = true;
-            fault_q ! me, vp;
-            done_ch[me] ? _;
-            fault_pending[me] = false
+            fault_pending[me] = true; // Mark waiting
+            fault_q ! me, vp; // Send a request
+            done_ch[me] ? _; // Wait for handler
+            fault_pending[me] = false // Clear flag
         fi
     od
 }
 
+// Page Fault Handler
 proctype PFHandler() {
-    byte me, vp;
-    byte i;
-    byte target_frame;
-    byte victim_proc, victim_vp;
-    byte k;
-    bool found_free;
+    byte me, vp; // which process, which page faulted
+    byte i; // loop counter
+    byte target_frame; // frame to install page into
+    byte victim_proc, victim_vp; // frame owner to evict (if needed)
+    byte k; // FIFO shift counter
+    bool found_free; // did we find a free frame?
 
     do
-    :: fault_q ? me, vp ->
+    :: fault_q ? me, vp -> // Block until a fault arrives
         atomic {
-            assert(!loading[me * NPAGES + vp]);
-            loading[me * NPAGES + vp] = true
+            assert(!loading[me * NPAGES + vp]); // Sanity: page shouldn't be loading
+            loading[me * NPAGES + vp] = true // Mark as in-flight
         };
 
         /* Search for a free frame */
         found_free = false;
         i = 0;
         do
-        :: (i < NFRAMES) && !found_free ->
+        :: (i < NFRAMES) && !found_free -> // Linearly scans frames (0-1). if any frame is free, record it as target frame.
             if
             :: frames[i].free ->
-                target_frame = i;
+                target_frame = i; // Found a free frame
                 found_free = true
             :: else -> skip
             fi;
